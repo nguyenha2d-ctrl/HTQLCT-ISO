@@ -7,56 +7,73 @@
   <meta name="description" content="Hệ thống quản lý chất lượng HTQLCL">
   <title>HTQLCL – Hệ thống quản lý chất lượng</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <style>
-    :root { color-scheme: dark; --navy:#0c1f37; --teal:#19be99; --muted:#a9bdcc; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:Arial,Helvetica,sans-serif; color:#f4f8fb;
-      background:radial-gradient(circle at 50% 15%, #1b4561 0, #102b46 35%, #0c1f37 75%);
-      display:flex; align-items:center; justify-content:center; padding:24px; }
-    .shell { width:min(100%,520px); text-align:center; }
-    .logo { width:116px; height:116px; border-radius:28px; box-shadow:0 16px 45px #0007; }
-    h1 { font-size:clamp(25px,5vw,34px); margin:22px 0 8px; letter-spacing:.6px; }
-    .sub { color:var(--muted); font-size:15px; line-height:1.6; margin:0 auto 28px; max-width:390px; }
-    .actions { display:grid; gap:12px; }
-    a.btn,button.btn { display:flex; align-items:center; justify-content:center; min-height:54px; padding:14px 20px;
-      border:0; border-radius:15px; font-size:16px; font-weight:700; text-decoration:none; cursor:pointer; }
-    .primary { background:linear-gradient(135deg,#20c69f,#119a89); color:#062a2a; box-shadow:0 9px 24px #0bbd9940; }
-    .secondary { color:#eaf4f8; background:#ffffff12; border:1px solid #ffffff24 !important; }
-    .hint { color:#9eb5c7; font-size:12px; line-height:1.55; margin-top:22px; }
-    .status { margin-top:18px; color:#b9d4df; font-size:12px; }
-    .mark { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--teal); margin-right:7px; }
-    @media (display-mode: standalone) { .install { display:none; } }
+    :root{color-scheme:dark;--navy:#0c1f37;--teal:#19be99;--muted:#a9bdcc}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#f4f8fb;background:radial-gradient(circle at 50% 15%,#1b4561 0,#102b46 35%,#0c1f37 75%);display:flex;align-items:center;justify-content:center;padding:24px}
+    .shell{width:min(100%,520px);text-align:center}.logo{width:116px;height:116px;border-radius:28px;box-shadow:0 16px 45px #0007}
+    h1{font-size:clamp(25px,5vw,34px);margin:22px 0 8px;letter-spacing:.6px}.sub{color:var(--muted);font-size:15px;line-height:1.6;margin:0 auto 28px;max-width:390px}
+    .actions{display:grid;gap:12px}a.btn,button.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:14px 20px;border:0;border-radius:15px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+    .primary{background:linear-gradient(135deg,#20c69f,#119a89);color:#062a2a;box-shadow:0 9px 24px #0bbd9940}.secondary{color:#eaf4f8;background:#ffffff12;border:1px solid #ffffff24}
+    .hint{color:#9eb5c7;font-size:12px;line-height:1.55;margin-top:22px}.status{margin:18px auto 0;color:#b9d4df;font-size:13px;line-height:1.6;max-width:440px;min-height:42px}.mark{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:7px}
+    @media(display-mode:standalone){.install{display:none!important}}
   </style>
 </head>
 <body>
-  <main class="shell">
-    <img class="logo" src="./icons/icon-192.png" alt="Biểu tượng HTQLCL">
-    <h1>HTQLCL</h1>
-    <p class="sub">HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG<br>Truy cập hệ thống tài liệu và quy trình tập trung.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://script.google.com/macros/s/AKfycby2BCxCMAW3PkrWw7_QZwIVf1Gu9_VXv74RAoXPUDW7YVh_SDQ8tF2yJmQouQ7vi54Z3A/exec" target="_self" rel="noopener">MỞ PHẦN MỀM HTQLCL&nbsp; →</a>
-      <button class="btn secondary install" id="installBtn" hidden>CÀI ĐẶT ỨNG DỤNG</button>
-    </div>
-    <p class="hint">Sau khi cài đặt, biểu tượng HTQLCL sẽ xuất hiện trên màn hình chính hoặc danh sách ứng dụng của thiết bị.</p>
-    <div class="status"><span class="mark"></span>Liên kết đến hệ thống Google Apps Script hiện tại</div>
-  </main>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+<main class="shell">
+  <img class="logo" src="./icons/icon-192.png" alt="Biểu tượng HTQLCL">
+  <h1>HTQLCL</h1>
+  <p class="sub">HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG<br>Truy cập hệ thống tài liệu và quy trình tập trung.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://script.google.com/macros/s/AKfycby2BCxCMAW3PkrWw7_QZwIVf1Gu9_VXv74RAoXPUDW7YVh_SDQ8tF2yJmQouQ7vi54Z3A/exec">MỞ PHẦN MỀM HTQLCL&nbsp; →</a>
+    <button class="btn secondary install" id="installBtn" type="button">CÀI ĐẶT ỨNG DỤNG</button>
+  </div>
+  <p class="hint">Cài HTQLCL thành ứng dụng riêng trên Windows hoặc điện thoại.</p>
+  <div class="status" id="status" role="status" aria-live="polite"><span class="mark"></span>Đang kiểm tra khả năng cài đặt…</div>
+</main>
+<script>
+  let deferredPrompt = null;
+  const installBtn = document.getElementById('installBtn');
+  const statusBox = document.getElementById('status');
+  const say = (message) => { statusBox.textContent = message; };
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js', {scope: './'})
+        .then(() => say('HTQLCL đã sẵn sàng. Bạn có thể cài đặt bằng nút bên dưới hoặc menu Chrome.'))
+        .catch((err) => say('Không đăng ký được bộ hỗ trợ ngoại tuyến: ' + err.message + '. Bạn vẫn có thể thử cài từ menu Chrome.'));
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredPrompt = event;
+    installBtn.textContent = 'CÀI ĐẶT ỨNG DỤNG';
+    say('Chrome đã xác nhận HTQLCL có thể cài đặt. Nhấn nút CÀI ĐẶT ỨNG DỤNG.');
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredPrompt) {
+      say('Chrome chưa cung cấp hộp cài đặt cho nút này. Hãy nhấn dấu ba chấm ⋮ ở góc trên bên phải Chrome → Lưu và chia sẻ (Save and share) → Cài đặt trang dưới dạng ứng dụng (Install page as app). Nếu thấy mục “Cài đặt HTQLCL”, hãy chọn mục đó.');
+      return;
     }
-    let deferredPrompt;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;
-    });
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null; installBtn.hidden = true;
-    });
-  </script>
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') say('Đã chấp nhận cài đặt. Chờ Chrome hoàn tất và tìm HTQLCL trong Start Menu.');
+      else say('Bạn đã hủy cài đặt. Có thể cài lại từ menu Chrome bất cứ lúc nào.');
+    } catch (error) {
+      say('Chrome không mở được hộp cài đặt: ' + error.message + '. Hãy dùng menu ⋮ → Lưu và chia sẻ → Cài đặt trang dưới dạng ứng dụng.');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    say('HTQLCL đã được cài đặt. Bạn có thể mở ứng dụng từ Start Menu Windows.');
+  });
+</script>
 </body>
 </html>
