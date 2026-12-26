@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1f37">
+  <meta name="description" content="Hệ thống quản lý chất lượng HTQLCL">
+  <title>HTQLCL – Hệ thống quản lý chất lượng</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <style>
+    :root { color-scheme: dark; --navy:#0c1f37; --teal:#19be99; --muted:#a9bdcc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Arial,Helvetica,sans-serif; color:#f4f8fb;
+      background:radial-gradient(circle at 50% 15%, #1b4561 0, #102b46 35%, #0c1f37 75%);
+      display:flex; align-items:center; justify-content:center; padding:24px; }
+    .shell { width:min(100%,520px); text-align:center; }
+    .logo { width:116px; height:116px; border-radius:28px; box-shadow:0 16px 45px #0007; }
+    h1 { font-size:clamp(25px,5vw,34px); margin:22px 0 8px; letter-spacing:.6px; }
+    .sub { color:var(--muted); font-size:15px; line-height:1.6; margin:0 auto 28px; max-width:390px; }
+    .actions { display:grid; gap:12px; }
+    a.btn,button.btn { display:flex; align-items:center; justify-content:center; min-height:54px; padding:14px 20px;
+      border:0; border-radius:15px; font-size:16px; font-weight:700; text-decoration:none; cursor:pointer; }
+    .primary { background:linear-gradient(135deg,#20c69f,#119a89); color:#062a2a; box-shadow:0 9px 24px #0bbd9940; }
+    .secondary { color:#eaf4f8; background:#ffffff12; border:1px solid #ffffff24 !important; }
+    .hint { color:#9eb5c7; font-size:12px; line-height:1.55; margin-top:22px; }
+    .status { margin-top:18px; color:#b9d4df; font-size:12px; }
+    .mark { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--teal); margin-right:7px; }
+    @media (display-mode: standalone) { .install { display:none; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <img class="logo" src="./icons/icon-192.png" alt="Biểu tượng HTQLCL">
+    <h1>HTQLCL</h1>
+    <p class="sub">HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG<br>Truy cập hệ thống tài liệu và quy trình tập trung.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://script.google.com/macros/s/AKfycby2BCxCMAW3PkrWw7_QZwIVf1Gu9_VXv74RAoXPUDW7YVh_SDQ8tF2yJmQouQ7vi54Z3A/exec" target="_self" rel="noopener">MỞ PHẦN MỀM HTQLCL&nbsp; →</a>
+      <button class="btn secondary install" id="installBtn" hidden>CÀI ĐẶT ỨNG DỤNG</button>
+    </div>
+    <p class="hint">Sau khi cài đặt, biểu tượng HTQLCL sẽ xuất hiện trên màn hình chính hoặc danh sách ứng dụng của thiết bị.</p>
+    <div class="status"><span class="mark"></span>Liên kết đến hệ thống Google Apps Script hiện tại</div>
+  </main>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+    }
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPrompt = e; installBtn.hidden = false;
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null; installBtn.hidden = true;
+    });
+  </script>
+</body>
+</html>
